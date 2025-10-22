@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons - BugHunter</title>
+    <link rel="shortcut icon" type="image/x-icon" href="game_logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lessons.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo">BugHunter</div>
+        <div class="header-center">
+            <i class="fas fa-graduation-cap header-icon"></i> <span>LESSONS</span>
+        </div>
+        <div class="header-right">
+            <a href="dashboard.html" class="logout-button">Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-grid">
+            <!-- Screen: Language Grid -->
+            <div class="left-column">
+                <section class="card">
+                    <h4>Choose Your Language</h4>
+                    <div id="lang-grid" class="lessons-grid"></div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <!-- Screen: Lesson List -->
+                <section id="screen-lessons" class="screen">
+                    <div class="card">
+                        <div class="lesson-header">
+                            <button class="btn icon" id="back-to-languages">← Back</button>
+                            <h3 id="lessons-language" class="lesson-title"></h3>
+                        </div>
+                        <div class="tabs">
+                            <button data-diff="easy" class="tab active">Easy</button>
+                            <button data-diff="medium" class="tab">Medium</button>
+                            <button data-diff="hard" class="tab">Hard</button>
+                        </div>
+                        <div id="lesson-cards" class="lessons-grid"></div>
+                    </div>
+                </section>
+
+                <!-- Screen: Lesson Detail -->
+                <section id="screen-detail" class="screen">
+                    <div class="card">
+                        <div class="lesson-header">
+                            <button class="btn icon" id="back-to-lessons">← Back</button>
+                            <h3 id="detail-title" class="lesson-title"></h3>
+                        </div>
+                        <div class="lesson-content">
+                            <div class="panel">
+                                <h4 class="panel-title" id="concept-title">Concept</h4>
+                                <p id="concept-text"></p>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Practice</h4>
+                                <div class="code-cols">
+                                    <div class="code-col">
+                                        <div class="code-head">Buggy Code</div>
+                                        <pre><code id="buggy-code"></code></pre>
+                                    </div>
+                                    <div class="code-col">
+                                        <div class="code-head">Correct Solution</div>
+                                        <pre><code id="correct-code"></code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Quiz</h4>
+                                <p id="quiz-question" class="quiz-question"></p>
+                                <div id="quiz-options" class="quiz-options"></div>
+                                <div id="quiz-feedback" class="quiz-feedback"></div>
+                            </div>
+                            <div class="lesson-footer">
+                                <div id="progress-chip" class="chip">1 of 1 lessons complete</div>
+                                <div class="actions">
+                                    <button id="submit-quiz" class="play-now-btn">Submit Quiz</button>
+                                    <button id="next-lesson" class="btn">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="lessons.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Hunter - Setup Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .code {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐛 Bug Hunter - Setup Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Configuration Test</h2>
+        <div id="config-status" class="status warning">Testing configuration...</div>
+        <button onclick="testConfig()">Test Config</button>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Supabase Connection Test</h2>
+        <div id="supabase-status" class="status warning">Testing Supabase connection...</div>
+        <button onclick="testSupabase()">Test Supabase</button>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Gemini AI Test</h2>
+        <div id="gemini-status" class="status warning">Testing Gemini AI...</div>
+        <button onclick="testGemini()">Test Gemini</button>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Database Schema Test</h2>
+        <div id="schema-status" class="status warning">Testing database schema...</div>
+        <button onclick="testSchema()">Test Schema</button>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Quick Navigation</h2>
+        <button onclick="window.location.href='index.html'">Go to Home</button>
+        <button onclick="window.location.href='dashboard.html'">Go to Dashboard</button>
+        <button onclick="window.location.href='bug_hunter.html'">Go to Game</button>
+    </div>
+
+    <div class="test-section">
+        <h2>6. Setup Instructions</h2>
+        <div class="status warning">
+            <strong>⚠️ IMPORTANT:</strong> You must use a local server! Opening files directly won't work due to CORS restrictions.
+        </div>
+        <ol>
+            <li><strong>Start Local Server:</strong> 
+                <div class="code">
+                    # Option 1: Python (recommended)
+                    python -m http.server 8000
+                    
+                    # Option 2: Node.js
+                    npx serve
+                    
+                    # Option 3: PHP
+                    php -S localhost:8000
+                </div>
+            </li>
+            <li><strong>Open in Browser:</strong> Go to <code>http://localhost:8000</code> (NOT file://)</li>
+            <li><strong>Run SQL Schema:</strong> Copy <code>supabase-schema.sql</code> content to your Supabase SQL editor</li>
+            <li><strong>Test Registration:</strong> Try signing up with a test email</li>
+            <li><strong>Test Game:</strong> Play the game with different difficulties</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>7. Current Server Status</h2>
+        <div id="server-status" class="status warning">Checking server status...</div>
+        <button onclick="checkServer()">Check Server</button>
+    </div>
+
+    <script type="module">
+        // Test configuration
+        window.testConfig = async function() {
+            const status = document.getElementById('config-status');
+            try {
+                const { config } = await import('./config.js');
+                if (config.supabase.url && config.supabase.anonKey && config.gemini.apiKey) {
+                    status.className = 'status success';
+                    status.textContent = '✅ Configuration loaded successfully';
+                } else {
+                    status.className = 'status error';
+                    status.textContent = '❌ Configuration missing required values';
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '❌ Failed to load configuration: ' + error.message;
+            }
+        };
+
+        // Test Supabase connection
+        window.testSupabase = async function() {
+            const status = document.getElementById('supabase-status');
+            try {
+                const { auth, db } = await import('./supabase-client.js');
+                status.className = 'status success';
+                status.textContent = '✅ Supabase client loaded successfully';
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '❌ Supabase connection failed: ' + error.message;
+            }
+        };
+
+        // Test Gemini AI
+        window.testGemini = async function() {
+            const status = document.getElementById('gemini-status');
+            try {
+                const { geminiClient } = await import('./gemini-client.js');
+                status.className = 'status success';
+                status.textContent = '✅ Gemini client loaded successfully';
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '❌ Gemini connection failed: ' + error.message;
+            }
+        };
+
+        // Test database schema
+        window.testSchema = async function() {
+            const status = document.getElementById('schema-status');
+            try {
+                const { db } = await import('./supabase-client.js');
+                // Try to get leaderboard to test if tables exist
+                const { data, error } = await db.getLeaderboard(1);
+                if (error) {
+                    status.className = 'status error';
+                    status.textContent = '❌ Database schema not set up: ' + error.message;
+                } else {
+                    status.className = 'status success';
+                    status.textContent = '✅ Database schema is working';
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '❌ Database test failed: ' + error.message;
+            }
+        };
+
+        // Check server status
+        window.checkServer = function() {
+            const status = document.getElementById('server-status');
+            const currentUrl = window.location.href;
+            
+            if (currentUrl.startsWith('http://localhost:') || currentUrl.startsWith('https://localhost:')) {
+                status.className = 'status success';
+                status.textContent = '✅ Local server is running correctly';
+            } else if (currentUrl.startsWith('file://')) {
+                status.className = 'status error';
+                status.textContent = '❌ You are opening files directly! Please use a local server.';
+            } else {
+                status.className = 'status warning';
+                status.textContent = '⚠️ Unknown server setup. Make sure you are using http://localhost:8000';
+            }
+        };
+
+        // Auto-run tests on page load
+        window.addEventListener('load', () => {
+            checkServer();
+            setTimeout(() => {
+                testConfig();
+                testSupabase();
+                testGemini();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Hunter Game</title>
+    <link rel="stylesheet" href="bug_hunter_style.css">
+</head>
+<body>
+    <div id="loading-message" style="text-align: center; padding: 50px;">
+        <h2>Loading Bug Hunter...</h2>
+        <p>Checking authentication...</p>
+    </div>
+
+    <div class="container" style="display: none;">
+        <!-- Language Selection Screen -->
+        <div id="language-screen" class="active">
+            <h1>Choose Language</h1>
+            <div class="language-cards">
+                <div class="language-card html" data-language="html">
+                    <div class="language-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="#E34F26">
+                            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                        </svg>
+                    </div>
+                    <h3>HTML</h3>
+                    <p>Structure & Markup</p>
+                </div>
+                <div class="language-card css" data-language="css">
+                    <div class="language-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="#1572B6">
+                            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                        </svg>
+                    </div>
+                    <h3>CSS</h3>
+                    <p>Styling & Design</p>
+                </div>
+                <div class="language-card javascript" data-language="javascript">
+                    <div class="language-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="#F7DF1E">
+                            <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9l1.83-1.058c-.653-1.2-1.9-1.8-3.2-1.8-1.7 0-2.9.9-3.2 2.1-.2.6-.1 1.2.1 1.7.4.8 1.1 1.2 2.1 1.5.9.3 1.4.6 1.4 1.1 0 .4-.3.7-.8.7-.5 0-.8-.2-1.1-.6l-1.8 1.1c.4.7 1.2 1.1 2.1 1.1 1.8 0 3-.9 3.2-2.1.1-.6 0-1.2-.2-1.7-.4-.8-1.1-1.2-2.1-1.5-.9-.3-1.4-.6-1.4-1.1 0-.4.3-.7.8-.7.5 0 .8.2 1.1.6l1.8-1.1z"/>
+                        </svg>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Logic & Interaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficulty-screen">
+            <h1>Choose Difficulty</h1>
+            <div class="difficulty-cards">
+                <div class="difficulty-card easy" data-difficulty="easy">
+                    <div class="bug-icon">🐛</div>
+                    <h3>Easy</h3>
+                    <p>Earn 10 coins per bug</p>
+                    <p>30 seconds per bug</p>
+                    <p>Syntax errors</p>
+                </div>
+                <div class="difficulty-card medium" data-difficulty="medium">
+                    <div class="bug-icon">🦗</div>
+                    <h3>Medium</h3>
+                    <p>Earn 20 coins per bug</p>
+                    <p>25 seconds per bug</p>
+                    <p>Logic errors</p>
+                </div>
+                <div class="difficulty-card hard" data-difficulty="hard">
+                    <div class="bug-icon">🕷️</div>
+                    <h3>Hard</h3>
+                    <p>Earn 30 coins per bug</p>
+                    <p>20 seconds per bug</p>
+                    <p>Complex bugs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Lobby Screen -->
+        <div id="lobby-screen">
+            <h1>Bug Hunter!</h1>
+            <div class="lobby-info">
+                <div class="session-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Language:</span>
+                        <span id="lobby-language">JavaScript</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Difficulty:</span>
+                        <span id="lobby-difficulty">Easy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time per bug:</span>
+                        <span id="lobby-time">30s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Coins per bug:</span>
+                        <span id="lobby-coins">10</span>
+                    </div>
+                </div>
+                <div class="player-info">
+                    <div class="stat-item">
+                        <span class="stat-label">Your coins:</span>
+                        <span id="lobby-player-coins">0</span>
+                    </div>
+                </div>
+            </div>
+            <button id="lobby-start-button">Start Game</button>
+        </div>
+
+        <div id="game-area"> <p>Find and fix the bug in the code below within 30 seconds!</p>
+            <div class="info">
+                <span id="timer">Time Left: 30s</span>
+                <span id="score">Score: 0</span>
+            </div>
+            <div class="code-container">
+                <label for="code-snippet">Buggy Code:</label>
+                <pre><code id="code-snippet"></code></pre>
+            </div>
+            <div class="solution-container">
+                <label for="user-solution">Your Fixed Code:</label>
+                <textarea id="user-solution" rows="5" placeholder="Enter the corrected line(s) here..."></textarea>
+            </div>
+            <div class="game-controls">
+            <button id="submit-button">Submit Fix</button>
+                <button id="hint-button" class="hint-button">Get Hint</button>
+            </div>
+            <p id="feedback"></p>
+            <div id="hint-display" class="hint-display" style="display: none;">
+                <h4>💡 Hint:</h4>
+                <p id="hint-text"></p>
+            </div>
+        </div>
+
+        <!-- Game Result Screens -->
+        <div id="win-screen">
+            <div class="result-overlay">
+                <h2 class="win-title">Bugs Win!</h2>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Bugs Solved:</span>
+                        <span id="win-bugs-solved">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Coins Earned:</span>
+                        <span id="win-coins-earned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time Taken:</span>
+                        <span id="win-time-taken">0s</span>
+                    </div>
+                </div>
+                <div class="result-buttons">
+                    <button id="continue-button" class="continue-btn">Continue</button>
+                    <button id="back-to-dashboard-btn" class="secondary-btn">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-screen">
+            <div class="result-overlay">
+                <h2 class="loss-title">Game Over!</h2>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Bugs Solved:</span>
+                        <span id="loss-bugs-solved">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Coins Earned:</span>
+                        <span id="loss-coins-earned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Session Time:</span>
+                        <span id="loss-session-time">0s</span>
+                    </div>
+                </div>
+                <div class="result-buttons">
+                    <button id="play-again-button" class="primary-btn">Play Again</button>
+                    <button id="back-to-dashboard-btn-2" class="secondary-btn">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="bug_hunter_script.js"></script>
+
+    <script>
+      // This runs after HTML is parsed but potentially before module script finishes auth
+      const loadingMessage = document.getElementById('loading-message');
+      const gameContainer = document.querySelector('.container'); // Assuming your game content is in .container
+
+      // The module script will hide loading and show container once auth is confirmed
+      // Optionally hide container by default via CSS instead
+      if (gameContainer) {
+          gameContainer.style.display = 'none'; // Ensure it's hidden
+      }
+       if (loadingMessage) {
+          loadingMessage.style.display = 'block'; // Ensure loading is visible
+      }
+
+      // Add a function the module script can call when ready
+      window.showGameContainer = () => {
+          if (loadingMessage) loadingMessage.style.display = 'none';
+          if (gameContainer) gameContainer.style.display = 'block'; // Or 'flex', 'grid' depending on layout
+      }
+    </script>
+
+</body>
+</html>

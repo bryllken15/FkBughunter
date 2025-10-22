@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        .loading { background: #fff3cd; }
+    </style>
+</head>
+<body>
+    <h1>Server & AI Connectivity Test</h1>
+    <div id="results"></div>
+    <hr>
+    <button id="aiTestBtn">Test Gemini AI</button>
+    <pre id="aiResult" style="white-space:pre-wrap"></pre>
+    
+    <script>
+        async function testServer() {
+            const results = document.getElementById('results');
+            
+            const tests = [
+                { name: 'script.js', url: './script.js' },
+                { name: 'config.js', url: './config.js' },
+                { name: 'supabase-client.js', url: './supabase-client.js' },
+                { name: 'gemini-client.js', url: './gemini-client.js' }
+            ];
+            
+            for (const test of tests) {
+                const div = document.createElement('div');
+                div.className = 'test loading';
+                div.textContent = `Testing ${test.name}...`;
+                results.appendChild(div);
+                
+                try {
+                    const response = await fetch(test.url);
+                    if (response.ok) {
+                        div.className = 'test success';
+                        div.textContent = `✅ ${test.name} - OK (${response.status})`;
+                    } else {
+                        div.className = 'test error';
+                        div.textContent = `❌ ${test.name} - Error (${response.status})`;
+                    }
+                } catch (error) {
+                    div.className = 'test error';
+                    div.textContent = `❌ ${test.name} - Failed: ${error.message}`;
+                }
+            }
+        }
+
+        // Minimal AI connectivity test without touching gameplay
+        async function testGeminiAI() {
+            const output = document.getElementById('aiResult');
+            output.textContent = 'Calling Gemini...';
+            try {
+                // Read key from config.js at runtime
+                const mod = await import('./config.js');
+                const { config } = mod;
+                const apiKey = config?.gemini?.apiKey;
+                if (!apiKey) {
+                    output.textContent = 'No API key found in config.js';
+                    return;
+                }
+                const url = 'https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=' + apiKey;
+                const prompt = 'Return JSON {"ok":true}';
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.1, maxOutputTokens: 64 }
+                    })
+                });
+                const text = await res.text();
+                output.textContent = `Status: ${res.status}\nBody:\n${text}`;
+            } catch (e) {
+                output.textContent = 'Error: ' + e.message;
+            }
+        }
+
+        // Run tests on page load
+        testServer();
+        document.getElementById('aiTestBtn').addEventListener('click', testGeminiAI);
+    </script>
+</body>
+</html>
